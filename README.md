@@ -4,7 +4,7 @@ Personal starter template for quick React projects. Clone, configure, ship.
 
 ## Includes
 
-- **Vite** + **React** + **TypeScript** (SWC). See `package.json` for current versions
+- **Vite** + **React** + **TypeScript** (Oxc via `@vitejs/plugin-react`). See `package.json` for current versions
 - **Node 26 LTS**, pinned in `.nvmrc` (CI reads the same file)
 - **Tailwind CSS v4** — configured in CSS, no config file
 - **Biome** — lint + format in one tool (replaces ESLint + Prettier)
