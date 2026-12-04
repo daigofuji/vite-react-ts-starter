@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* Font family name must match the Google Fonts <link> in index.html */
 @theme {
-  --font-sans: "Libre Franklin", sans-serif;
+  --font-sans: "Libre Franklin", ui-sans-serif, system-ui, sans-serif;
 }

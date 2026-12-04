@@ -51,6 +51,7 @@ jobs:
       - run: npm run build
         env:
           VITE_GA_ID: ${{ vars.VITE_GA_ID }}
+          VITE_BASE: ${{ vars.VITE_BASE }}
       # Note: since v4, dotfiles in dist/ are excluded (use include-hidden-files if ever needed)
       - uses: actions/upload-pages-artifact@v5
         with:

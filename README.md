@@ -21,7 +21,7 @@ Personal starter template for quick React projects. Clone, configure, ship.
 4. `npm run dev`
 5. Push to `main` — CI lints, then deploys to GitHub Pages
 
-> The `base` URL for GitHub Pages is auto-detected from `GITHUB_REPOSITORY` in CI. No manual config needed.
+> The `base` URL for GitHub Pages is auto-detected from `GITHUB_REPOSITORY` in CI (`/<repo-name>/`). No manual config needed for a normal project site. For a custom domain, see below.
 
 ## First deploy — one-time setup
 
@@ -30,6 +30,15 @@ Before the first push, go to **Settings → Pages** and set:
 - Source: `GitHub Actions`
 
 That's it — no `gh-pages` branch needed. The deploy job uses OIDC via the official `actions/deploy-pages` action.
+
+## Custom domain or `user.github.io` repo
+
+These serve from the root, so the default `/<repo-name>/` base would break every asset (blank page, green deploy).
+
+1. **Settings → Secrets and variables → Variables → New repository variable**: name `VITE_BASE`, value `/`
+2. For a custom domain, also set it in **Settings → Pages → Custom domain** (no `CNAME` file needed with the Actions deploy)
+
+`VITE_BASE` must start and end with `/`. The build fails with a clear error if it doesn't.
 
 ## Google Analytics
 
@@ -62,10 +71,19 @@ Libre Franklin is set as the default `font-sans` via Tailwind's `@theme`, so it 
 ```css
 /* src/index.css */
 @theme {
-  --font-sans: "Libre Franklin", sans-serif;
+  --font-sans: "Libre Franklin", ui-sans-serif, system-ui, sans-serif;
 }
 ```
 
+**Swapping to another Google Font** takes two edits:
+
+1. `index.html`: replace the `fonts.googleapis.com/css2?family=...` URL with the one from [fonts.google.com](https://fonts.google.com) (pick the family, then "Get embed code").
+2. `src/index.css`: replace `"Libre Franklin"` in `--font-sans` with the new family name, exactly as Google spells it.
+
+**Adding a second font** (e.g. a serif for headlines): add `&family=...` to the same URL, then define another token like `--font-serif: "Source Serif 4", ui-serif, serif;` in `@theme`. Tailwind turns it into a `font-serif` class automatically.
+
 ## Maintenance notes
+
+**TypeScript 7**: `tsc` is the native (Go) compiler and is used only for `npm run typecheck` / `build`. Vite (Oxc) and Biome don't depend on it. TS 7 ships no programmatic API yet, so editor tooling that loads TypeScript from `node_modules` may need TS 6 (`@typescript/typescript6`). Ambient types are opt-in (TS 6+ defaults `types` to `[]`), so add new ones to `types` in `tsconfig.app.json`.
 
 **Biome schema**: `biome.json` points `$schema` at the installed package (`./node_modules/@biomejs/biome/configuration_schema.json`), so editor autocomplete always matches the installed version. No manual sync needed when upgrading. For a major Biome upgrade, bump the version in `package.json`, `npm install`, then run `npx biome migrate --write`.
