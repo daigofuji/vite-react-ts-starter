@@ -3,34 +3,37 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
-
-# Prevent duplicate deployments — queue rather than cancel in-progress
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 # Minimal default — deploy job overrides with what it actually needs
 permissions:
   contents: read
 
 jobs:
-  lint:
-    name: Lint
+  check:
+    name: Lint & Typecheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm run typecheck
 
   deploy:
     name: Build & Deploy
     runs-on: ubuntu-latest
-    needs: lint
+    needs: check
+    # PRs only run the check job; deploys happen on main (or manual dispatch)
+    if: github.event_name != 'pull_request'
+    # Prevent duplicate deployments — queue rather than cancel in-progress
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
       contents: read
       pages: write
@@ -39,17 +42,18 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run build
         env:
           VITE_GA_ID: ${{ vars.VITE_GA_ID }}
-      - uses: actions/upload-pages-artifact@v3
+      # Note: since v4, dotfiles in dist/ are excluded (use include-hidden-files if ever needed)
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

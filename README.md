@@ -4,18 +4,19 @@ Personal starter template for quick React projects. Clone, configure, ship.
 
 ## Includes
 
-- **Vite 6** + **React 19** + **TypeScript** (SWC)
+- **Vite** + **React** + **TypeScript** (SWC). See `package.json` for current versions
+- **Node 26 LTS**, pinned in `.nvmrc` (CI reads the same file)
 - **Tailwind CSS v4** — configured in CSS, no config file
 - **Biome** — lint + format in one tool (replaces ESLint + Prettier)
 - **Libre Franklin** — via Google Fonts, set as the default font
 - **Google Analytics** (`gtag`) — opt-in via env var, no requests if unset
 - **GitHub Pages** — auto-deploy via GitHub Actions (official Pages action)
-- **CI workflow** — `biome check` must pass before deploy runs
+- **CI workflow**: lint + typecheck run on every PR and must pass before deploy runs
 
 ## Usage
 
 1. Click **Use this template** on GitHub to create your new repo
-2. Clone and `npm install`
+2. Clone, `nvm use`, and `npm install`
 3. Copy `.env.example` to `.env.local` and set `VITE_GA_ID` (optional)
 4. `npm run dev`
 5. Push to `main` — CI lints, then deploys to GitHub Pages
@@ -49,6 +50,7 @@ VITE_GA_ID=G-XXXXXXXXXX
 | `npm start` / `npm run dev` | Start dev server |
 | `npm run build` | TypeScript check + Vite build |
 | `npm run preview` | Preview production build locally |
+| `npm run typecheck` | TypeScript check only, no build (used in CI) |
 | `npm run lint` | Check only — fails if anything's wrong (used in CI) |
 | `npm run lint:fix` | Apply safe lint + format fixes |
 | `npm run format` | Apply format fixes only, no lint rules |
