@@ -45,15 +45,15 @@ VITE_GA_ID=G-XXXXXXXXXX
 
 ## Scripts
 
-| Command | What it does |
-| --- | --- |
-| `npm start` / `npm run dev` | Start dev server |
-| `npm run build` | TypeScript check + Vite build |
-| `npm run preview` | Preview production build locally |
-| `npm run typecheck` | TypeScript check only, no build (used in CI) |
-| `npm run lint` | Check only — fails if anything's wrong (used in CI) |
-| `npm run lint:fix` | Apply safe lint + format fixes |
-| `npm run format` | Apply format fixes only, no lint rules |
+| Command                     | What it does                                        |
+| --------------------------- | --------------------------------------------------- |
+| `npm start` / `npm run dev` | Start dev server                                    |
+| `npm run build`             | TypeScript check + Vite build                       |
+| `npm run preview`           | Preview production build locally                    |
+| `npm run typecheck`         | TypeScript check only, no build (used in CI)        |
+| `npm run lint`              | Check only — fails if anything's wrong (used in CI) |
+| `npm run lint:fix`          | Apply safe lint + format fixes                      |
+| `npm run format`            | Apply format fixes only, no lint rules              |
 
 ## Font
 
@@ -68,4 +68,4 @@ Libre Franklin is set as the default `font-sans` via Tailwind's `@theme`, so it 
 
 ## Maintenance notes
 
-**Biome schema version** — `biome.json` pins the schema URL to a specific version (e.g. `1.9.4`). When upgrading `@biomejs/biome` in `package.json`, update the `$schema` URL in `biome.json` to match. Mismatched versions cause config keys to be silently ignored.
+**Biome schema**: `biome.json` points `$schema` at the installed package (`./node_modules/@biomejs/biome/configuration_schema.json`), so editor autocomplete always matches the installed version. No manual sync needed when upgrading. For a major Biome upgrade, bump the version in `package.json`, `npm install`, then run `npx biome migrate --write`.

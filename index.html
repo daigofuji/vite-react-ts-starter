@@ -15,14 +15,15 @@
 
     <!-- Google Analytics — set VITE_GA_ID in .env.local or as a GitHub Actions variable -->
     <script>
-      (function () {
+      (() => {
         var id = "%VITE_GA_ID%";
         if (!id || id.charAt(0) === "%") return;
         var s = document.createElement("script");
         s.async = true;
-        s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
         document.head.appendChild(s);
         window.dataLayer = window.dataLayer || [];
+        // biome-ignore lint/complexity/noArguments: gtag.js requires the Arguments object; pushing an array (...args) silently breaks tracking
         function gtag() { dataLayer.push(arguments); }
         window.gtag = gtag;
         gtag("js", new Date());
